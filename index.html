@@ -3,325 +3,367 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GORLA | Official Website</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #080b08;
-  color: #e9f0e7;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 7%;
-  border-bottom: 1px solid #263426;
-  background: #0b100b;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: #b5ff70;
-}
-
-nav a {
-  color: #aab5a6;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 12px;
-}
-
-nav a:hover {
-  color: #b5ff70;
-}
-
-.hero {
-  min-height: 520px;
-  padding: 110px 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at 80% 40%, #263d21, transparent 50%),
-    linear-gradient(120deg, #080b08, #111a10);
-  border-bottom: 1px solid #263426;
-}
-
-.tag {
-  color: #b5ff70;
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-bottom: 25px;
-}
-
-h1 {
-  font-size: clamp(65px, 14vw, 130px);
-  letter-spacing: -7px;
-  line-height: .9;
-}
-
-h1 span {
-  color: #b5ff70;
-}
-
-.hero p {
-  color: #a0aa9d;
-  margin-top: 25px;
-  max-width: 430px;
-  line-height: 1.7;
-}
-
-.button {
-  display: inline-block;
-  width: fit-content;
-  margin-top: 30px;
-  padding: 16px 25px;
-  background: #b5ff70;
-  color: #10150c;
-  font-weight: bold;
-  text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 2px;
-  transition: .2s;
-}
-
-.button:hover {
-  background: white;
-  transform: translateY(-3px);
-}
-
-section {
-  padding: 85px 8%;
-  border-bottom: 1px solid #263426;
-}
-
-.section-tag {
-  color: #b5ff70;
-  font-size: 10px;
-  letter-spacing: 4px;
-}
-
-h2 {
-  font-size: 38px;
-  margin: 15px 0 25px;
-}
-
-.description {
-  color: #9da99b;
-  line-height: 1.8;
-  max-width: 650px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  margin-top: 35px;
-}
-
-.card {
-  background: #111811;
-  border: 1px solid #293a29;
-  padding: 25px;
-  min-height: 145px;
-}
-
-.card h3 {
-  color: #b5ff70;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #9da99b;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.update {
-  background: #111811;
-  border-left: 3px solid #b5ff70;
-  padding: 25px;
-  margin-top: 15px;
-}
-
-.update small {
-  color: #b5ff70;
-  letter-spacing: 2px;
-}
-
-.update p {
-  color: #9da99b;
-  margin-top: 10px;
-  line-height: 1.6;
-}
-
-.gallery-placeholder {
-  border: 1px dashed #40523c;
-  padding: 45px 20px;
-  margin-top: 25px;
-  text-align: center;
-  color: #84917f;
-  background: #0e140e;
-}
-
-footer {
-  padding: 35px 8%;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  color: #71806d;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-@media(max-width: 600px) {
-  header {
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  nav a {
-    margin: 0 8px;
-  }
-
-  .hero {
-    padding: 90px 7%;
-  }
-
-  h1 {
-    letter-spacing: -4px;
-  }
-
-  section {
-    padding: 65px 7%;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b08;color:#e9f0e7;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #263426;background:#0b100b;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:900;letter-spacing:5px;color:#b5ff70}
+nav a{color:#aab5a6;text-decoration:none;margin:8px;font-size:12px}
+nav a:hover{color:#b5ff70}
+.hero{min-height:450px;padding:100px 8%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 80% 40%,#263d21,transparent 50%),linear-gradient(120deg,#080b08,#111a10);border-bottom:1px solid #263426}
+.tag,.section-tag{color:#b5ff70;font-size:11px;letter-spacing:4px;margin-bottom:20px}
+h1{font-size:clamp(65px,14vw,130px);letter-spacing:-7px;line-height:.9}
+h1 span{color:#b5ff70}
+.hero p,.description{color:#a0aa9d;line-height:1.8;max-width:650px;margin-top:25px}
+.button,.action{display:inline-block;padding:13px 18px;background:#b5ff70;color:#10150c;border:0;font-weight:bold;cursor:pointer;text-decoration:none;margin:8px 5px 8px 0}
+section{padding:75px 8%;border-bottom:1px solid #263426}
+h2{font-size:36px;margin:15px 0 25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:30px}
+.card,.update{background:#111811;border:1px solid #293a29;padding:24px;margin:12px 0}
+.card h3{color:#b5ff70;margin-bottom:12px}
+.card p,.update p{color:#9da99b;font-size:14px;line-height:1.7}
+.update{border-left:3px solid #b5ff70}
+.gallery-placeholder{border:1px dashed #40523c;padding:40px;text-align:center;color:#84917f}
+footer{padding:35px 8%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;color:#71806d;font-size:10px}
+#accountArea{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#editor{display:none;background:#101810;border:1px solid #b5ff70;padding:20px;margin:20px 7%;position:relative}
+#editor h2{color:#b5ff70;font-size:22px}
+#editor button,.block-tools button{background:#263d21;color:white;border:1px solid #526d45;padding:10px;margin:4px;cursor:pointer}
+#editor button:hover,.block-tools button:hover{background:#b5ff70;color:#10150c}
+#editorStatus{color:#b5ff70;margin:10px 0}
+#contentArea .editable-block{position:relative;margin:18px 0;padding:12px;border:1px solid transparent}
+.editing #contentArea .editable-block{border:1px dashed #526d45}
+.editable-block.selected{border:1px solid #b5ff70!important}
+.block-tools{display:none;margin:8px 0;padding:8px;background:#101810;flex-wrap:wrap}
+.editing .block-tools{display:flex}
+.editable-block img{max-width:100%;height:auto;object-fit:contain}
+.editable-block img.wrap{float:left;margin:0 20px 12px 0}
+.editable-block img:not(.wrap){display:block;margin:12px 0}
+.block-text{color:#9da99b;line-height:1.8;white-space:pre-wrap}
+.block-heading{font-size:32px;color:#e9f0e7}
+.block-section{padding:35px 20px;background:#111811;border-left:3px solid #b5ff70}
+.block-monster{background:#111811;border:1px solid #293a29;padding:22px}
+.block-monster h3{color:#b5ff70;margin-bottom:10px}
+#authPanel{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:20px}
+.auth-card{background:#111811;border:1px solid #b5ff70;padding:25px;width:min(420px,100%)}
+.auth-card input,.editor-input{width:100%;padding:12px;margin:8px 0;background:#080b08;color:white;border:1px solid #526d45}
+#filePicker{display:none}
+@media(max-width:600px){header{flex-direction:column}.hero{padding:80px 7%}h1{letter-spacing:-4px}section{padding:55px 7%}#editor{margin:15px 4%;padding:12px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">GORLA.</div>
-  <nav>
-    <a href="#about">ABOUT</a>
-    <a href="#monsters">MONSTERS</a>
-    <a href="#updates">UPDATES</a>
-    <a href="#gallery">GALLERY</a>
-  </nav>
+<div class="logo">GORLA.</div>
+<nav>
+<a href="#about">ABOUT</a>
+<a href="#monsters">MONSTERS</a>
+<a href="#updates">UPDATES</a>
+<a href="#gallery">GALLERY</a>
+</nav>
+<div id="accountArea">
+<button class="action" onclick="showAuth()">LOGIN</button>
+</div>
 </header>
 
-<main>
+<div id="authPanel">
+<div class="auth-card">
+<h2>GORLA ACCOUNT</h2>
+<p id="authMessage">Log in or create an account.</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<input id="username" placeholder="Username (for registration)">
+<button class="action" onclick="login()">LOG IN</button>
+<button class="action" onclick="register()">CREATE ACCOUNT</button>
+<button class="action" onclick="hideAuth()">CLOSE</button>
+</div>
+</div>
 
-<section class="hero">
-  <div class="tag">SCIENTIFIC CAMPUS AND PERSONNEL FOUNDATION</div>
+<div id="editor">
+<h2>GORLA WEBSITE EDITOR</h2>
+<p>Changes are saved as private drafts until you publish.</p>
+<div>
+<button onclick="addBlock('heading')">+ Heading</button>
+<button onclick="addBlock('text')">+ Paragraph</button>
+<button onclick="addBlock('section')">+ Section</button>
+<button onclick="addBlock('monster')">+ Monster</button>
+<button onclick="addBlock('update')">+ Update</button>
+<button onclick="document.getElementById('filePicker').click()">+ Photo</button>
+<input id="filePicker" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="uploadImage(event)">
+</div>
+<div>
+<button onclick="saveDraft()">SAVE DRAFT</button>
+<button onclick="publishPage()">PUBLISH WEBSITE</button>
+<button onclick="closeEditor()">EXIT EDITOR</button>
+</div>
+<p id="editorStatus">Editor ready.</p>
+</div>
 
-  <h1>GOR<span>LA.</span></h1>
-
-  <p>
-    Welcome to Gorla. Explore the world, discover what's
-    hiding inside the facility, and uncover what happened
-    behind its walls.
-  </p>
-
-  <a class="button" href="#about">EXPLORE GORLA ↗</a>
-</section>
-
-<section id="about">
-  <div class="section-tag">01 // INTRODUCTION</div>
-  <h2>WHAT IS GORLA?</h2>
-
-  <p class="description">
-    Gorla is a VR horror game featuring
-    mysterious creatures, dangerous environments,
-    and unexpected encounters.
-
-    Explore different locations, survive encounters,
-    and discover the secrets hidden throughout
-    the Scientific Campus and Personnel Foundation.
-  </p>
-</section>
-
-<section id="monsters">
-  <div class="section-tag">02 // DATABASE</div>
-  <h2>CREATURE DATABASE</h2>
-
-  <p class="description">
-    Not everything inside the facility is what it seems.
-    More creature information will be revealed over time.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <h3>CYBORG</h3>
-      <p>CLASSIFIED // Creature information coming soon.</p>
-    </div>
-
-    <div class="card">
-      <h3>CASINO MONSTER</h3>
-      <p>CLASSIFIED // Creature information coming soon.</p>
-    </div>
-
-    <div class="card">
-      <h3>UNKNOWN</h3>
-      <p>CLASSIFIED // More discoveries await.</p>
-    </div>
-  </div>
-</section>
-
-<section id="updates">
-  <div class="section-tag">03 // DEVELOPMENT</div>
-  <h2>UPDATE LOG</h2>
-
-  <div class="update">
-    <small>GORLA // WEBSITE LAUNCH</small>
-    <p>
-      The official Gorla community website is now online.
-      More development updates will appear here.
-    </p>
-  </div>
-
-  <div class="update">
-    <small>COMING SOON</small>
-    <p>
-      Future game announcements, new creatures,
-      maps, and development progress.
-    </p>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="section-tag">04 // MEDIA DATABASE</div>
-  <h2>GALLERY</h2>
-
-  <div class="gallery-placeholder">
-    <p>NO IMAGES UPLOADED YET.</p>
-    <p>CHECK BACK FOR FUTURE GORLA MEDIA.</p>
-  </div>
-</section>
-
-</main>
+<main id="contentArea"></main>
 
 <footer>
-  <span>GORLA © 2026</span>
-  <span>SCIENTIFIC CAMPUS AND PERSONNEL FOUNDATION</span>
-  <span>DEVELOPMENT IN PROGRESS</span>
+<span>GORLA © 2026</span>
+<span>SCIENTIFIC CAMPUS AND PERSONNEL FOUNDATION</span>
+<span>DEVELOPMENT IN PROGRESS</span>
 </footer>
 
+<script>
+/* ADD YOUR SUPABASE PROJECT DETAILS BELOW */
+const SUPABASE_URL = "https://swacrpyfgpbgzslcstfw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_lC39s4WNPy5IwQeGrkmZ0w_Q_fuSs7k";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const PAGE = "home";
+
+const starter = [
+ {id:"hero",type:"hero",tag:"SCIENTIFIC CAMPUS AND PERSONNEL FOUNDATION",title:"GORLA.",text:"Welcome to Gorla. Explore the world, discover what's hiding inside the facility, and uncover what happened behind its walls."},
+ {id:"about",type:"section",title:"WHAT IS GORLA?",text:"Gorla is a VR horror game featuring mysterious creatures, dangerous environments, and unexpected encounters. Explore different locations, survive encounters, and discover the secrets hidden throughout the Scientific Campus and Personnel Foundation."},
+ {id:"monsters",type:"section",title:"CREATURE DATABASE",text:"Not everything inside the facility is what it seems. More creature information will be revealed over time."},
+ {id:"cyborg",type:"monster",title:"CYBORG",text:"CLASSIFIED // Creature information coming soon."},
+ {id:"casino",type:"monster",title:"CASINO MONSTER",text:"CLASSIFIED // Creature information coming soon."},
+ {id:"unknown",type:"monster",title:"UNKNOWN",text:"CLASSIFIED // More discoveries await."},
+ {id:"updates",type:"section",title:"UPDATE LOG",text:"Development updates and announcements."},
+ {id:"launch",type:"update",title:"GORLA // WEBSITE LAUNCH",text:"The official Gorla community website is now online. More development updates will appear here."},
+ {id:"gallery",type:"section",title:"GALLERY",text:"Gorla media database."}
+];
+
+let blocks = structuredClone(starter);
+let user = null;
+let isCreator = false;
+let editing = false;
+let selected = null;
+let dragging = null;
+
+function status(message){
+ document.getElementById("editorStatus").textContent = message;
+}
+
+function showAuth(){
+ document.getElementById("authPanel").style.display="flex";
+}
+function hideAuth(){
+ document.getElementById("authPanel").style.display="none";
+}
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function login(){
+ const {data,error}=await db.auth.signInWithPassword({
+  email:document.getElementById("email").value,
+  password:document.getElementById("password").value
+ });
+ if(error){alert(error.message);return;}
+ user=data.user;
+ await checkCreator();
+ hideAuth();
+ updateAccount();
+ await loadPage();
+}
+async function register(){
+ const {data,error}=await db.auth.signUp({
+  email:document.getElementById("email").value,
+  password:document.getElementById("password").value
+ });
+ if(error){alert(error.message);return;}
+ alert("Account created. If email confirmation is enabled, confirm your email before logging in.");
+ if(data.user && !data.session) return;
+ user=data.user;
+ await checkCreator();
+ hideAuth();
+ updateAccount();
+}
+async function logout(){
+ await db.auth.signOut();
+ user=null;isCreator=false;editing=false;
+ document.getElementById("editor").style.display="none";
+ document.body.classList.remove("editing");
+ updateAccount();
+ await loadPage();
+}
+async function checkCreator(){
+ isCreator=false;
+ if(!user)return;
+ const {data,error}=await db.rpc("is_gorla_creator");
+ if(!error && data===true)isCreator=true;
+}
+function updateAccount(){
+ const area=document.getElementById("accountArea");
+ if(!user){
+  area.innerHTML='<button class="action" onclick="showAuth()">LOGIN</button>';
+  return;
+ }
+ area.innerHTML='<span>'+escapeHTML(user.email)+'</span>'+
+ (isCreator?'<button class="action" onclick="openEditor()">EDIT WEBSITE</button>':'')+
+ '<button class="action" onclick="logout()">LOG OUT</button>';
+}
+
+function render(){
+ const root=document.getElementById("contentArea");
+ root.innerHTML="";
+ root.className=editing?"editing":"";
+ blocks.forEach((b,index)=>{
+  const wrap=document.createElement("div");
+  wrap.className="editable-block"+(selected===b.id?" selected":"");
+  wrap.dataset.id=b.id;
+  if(editing){
+   wrap.draggable=true;
+   wrap.addEventListener("click",()=>{selected=b.id;render()});
+   wrap.addEventListener("dragstart",()=>dragging=b.id);
+   wrap.addEventListener("dragover",e=>e.preventDefault());
+   wrap.addEventListener("drop",e=>{
+    e.preventDefault();
+    moveBlock(dragging,b.id);
+   });
+  }
+
+  let inner="";
+  if(b.type==="hero"){
+   inner='<div class="hero"><div class="tag">'+escapeHTML(b.tag)+'</div><h1>'+escapeHTML(b.title)+'</h1><p>'+escapeHTML(b.text)+'</p><a class="button" href="#about">EXPLORE GORLA ↗</a></div>';
+  }else if(b.type==="section"){
+   inner='<section id="'+escapeHTML(b.id)+'"><div class="section-tag">GORLA DATABASE</div><h2>'+escapeHTML(b.title)+'</h2><p class="description">'+escapeHTML(b.text)+'</p></section>';
+  }else if(b.type==="heading"){
+   inner='<div class="block-heading">'+escapeHTML(b.text)+'</div>';
+  }else if(b.type==="text"){
+   inner='<div class="block-text">'+escapeHTML(b.text)+'</div>';
+  }else if(b.type==="monster"){
+   inner='<section class="block-monster"><h3>'+escapeHTML(b.title)+'</h3><p class="block-text">'+escapeHTML(b.text)+'</p></section>';
+  }else if(b.type==="update"){
+   inner='<div class="update"><small>'+escapeHTML(b.title)+'</small><p>'+escapeHTML(b.text)+'</p></div>';
+  }else if(b.type==="image"){
+   inner='<div><img src="'+escapeHTML(b.url)+'" class="'+(b.wrap?"wrap":"")+'" style="width:'+Number(b.width||60)+'%;max-width:100%" alt="'+escapeHTML(b.caption||"Gorla image")+'"><p class="block-text">'+escapeHTML(b.caption||"")+'</p></div>';
+  }
+  wrap.innerHTML=inner;
+  if(editing){
+   const tools=document.createElement("div");
+   tools.className="block-tools";
+   tools.innerHTML='<button data-action="edit">EDIT TEXT</button><button data-action="up">MOVE UP</button><button data-action="down">MOVE DOWN</button><button data-action="delete">DELETE</button>';
+   if(b.type==="image"){
+    tools.innerHTML+='<label style="padding:8px">SIZE <input data-action="size" type="range" min="15" max="100" value="'+Number(b.width||60)+'"></label><button data-action="wrap">'+(b.wrap?"STOP WRAPPING":"WRAP TEXT")+'</button>';
+   }
+   tools.addEventListener("click",e=>{
+    const action=e.target.dataset.action;
+    if(action==="edit")editBlock(b);
+    if(action==="up")moveBy(index,-1);
+    if(action==="down")moveBy(index,1);
+    if(action==="delete"){blocks.splice(index,1);selected=null;render();}
+    if(action==="wrap"){b.wrap=!b.wrap;render();}
+   });
+   tools.addEventListener("input",e=>{
+    if(e.target.dataset.action==="size"){b.width=Number(e.target.value);const img=wrap.querySelector("img");if(img)img.style.width=b.width+"%";}
+   });
+   wrap.appendChild(tools);
+  }
+  root.appendChild(wrap);
+ });
+}
+
+function editBlock(b){
+ const title=prompt("Title or heading:",b.title||"");
+ if(title===null)return;
+ const text=prompt("Text or description:",b.text||"");
+ if(text===null)return;
+ b.title=title;b.text=text;
+ render();
+}
+function addBlock(type){
+ const b={id:crypto.randomUUID(),type,title:"New "+type,text:"Write your content here."};
+ if(type==="image")return;
+ blocks.push(b);selected=b.id;render();
+}
+function moveBy(index,direction){
+ const next=index+direction;
+ if(next<0||next>=blocks.length)return;
+ [blocks[index],blocks[next]]=[blocks[next],blocks[index]];
+ render();
+}
+function moveBlock(from,to){
+ if(!from||!to||from===to)return;
+ const a=blocks.findIndex(b=>b.id===from);
+ const b=blocks.findIndex(x=>x.id===to);
+ if(a<0||b<0)return;
+ const item=blocks.splice(a,1)[0];
+ blocks.splice(b,0,item);
+ dragging=null;render();
+}
+async function uploadImage(event){
+ const file=event.target.files[0];
+ if(!file||!user||!isCreator)return;
+ status("Uploading image...");
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=user.id+"/"+Date.now()+"-"+safeName;
+ const {error}=await db.storage.from("gorla-media").upload(path,file);
+ if(error){status(error.message);return;}
+ const {data}=db.storage.from("gorla-media").getPublicUrl(path);
+ blocks.push({
+  id:crypto.randomUUID(),type:"image",url:data.publicUrl,
+  caption:file.name,width:60,wrap:false
+ });
+ render();status("Image uploaded!");
+ event.target.value="";
+}
+async function openEditor(){
+ if(!isCreator)return;
+ editing=true;
+ document.getElementById("editor").style.display="block";
+ document.body.classList.add("editing");
+ const {data,error}=await db.from("site_page_drafts").select("content").eq("slug",PAGE).maybeSingle();
+ if(error){status(error.message);return;}
+ if(data?.content?.blocks)blocks=data.content.blocks;
+ selected=null;render();status("Editing private draft.");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeEditor(){
+ editing=false;selected=null;
+ document.getElementById("editor").style.display="none";
+ document.body.classList.remove("editing");
+ render();
+}
+async function saveDraft(){
+ if(!isCreator)return;
+ status("Saving draft...");
+ const {error}=await db.from("site_page_drafts").upsert({
+  slug:PAGE,content:{blocks},updated_at:new Date().toISOString()
+ });
+ status(error?error.message:"Draft saved privately.");
+}
+async function publishPage(){
+ if(!isCreator)return;
+ if(!confirm("Publish these changes for everyone to see?"))return;
+ status("Publishing...");
+ const {error}=await db.from("site_pages").upsert({
+  slug:PAGE,content:{blocks},updated_at:new Date().toISOString()
+ });
+ status(error?error.message:"Website published successfully!");
+}
+async function loadPage(){
+ const {data,error}=await db.from("site_pages").select("content").eq("slug",PAGE).maybeSingle();
+ if(!error&&data?.content?.blocks)blocks=data.content.blocks;
+ else blocks=structuredClone(starter);
+ render();
+}
+
+async function start(){
+ const {data}=await db.auth.getSession();
+ user=data.session?.user||null;
+ if(user)await checkCreator();
+ updateAccount();
+ await loadPage();
+}
+db.auth.onAuthStateChange(async(_event,session)=>{
+ user=session?.user||null;
+ await checkCreator();
+ updateAccount();
+});
+start();
+</script>
 </body>
 </html>
