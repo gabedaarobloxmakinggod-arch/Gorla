@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0a">
+  <meta name="description" content="The official community hub for Gorla.">
+  <title>GORLA — Community Hub</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Gorla home"><span class="brand-mark">G</span> GORLA<span class="brand-dot">.</span></a>
+    <nav><a href="#updates">UPDATES</a><a href="#gallery">GALLERY</a></nav>
+    <button class="button button-small button-outline" id="account-open">ACCOUNT</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="status-dot"></span> COMMUNITY CONNECTION ESTABLISHED</div>
+      <h1>WELCOME TO<br><span>GORLA</span></h1>
+      <p class="hero-copy">Your connection to the game starts here.</p>
+      <button class="button button-primary" id="hero-account">MAKE AN ACCOUNT <span aria-hidden="true">↗</span></button>
+      <div class="hero-coordinates">GORLA // COMMUNITY HUB <span>BUILD 001</span></div>
+    </section>
+
+    <section class="section" id="updates">
+      <div class="section-heading"><div><p class="eyebrow">WHAT'S HAPPENING</p><h2>UPDATE LOG</h2></div><span class="section-index">01 / FEED</span></div>
+      <div id="updates-list" class="updates-list"><p class="muted">Loading updates...</p></div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading"><div><p class="eyebrow">VISUAL DATABASE</p><h2>GALLERY</h2></div><span class="section-index">02 / MEDIA</span></div>
+      <div id="gallery-list" class="gallery-grid"><p class="muted">Loading images...</p></div>
+    </section>
+
+    <section class="account-strip">
+      <div><p class="eyebrow">JOIN THE COMMUNITY</p><h2>CREATE YOUR<br>GORLA ACCOUNT.</h2></div>
+      <button class="button button-primary" id="strip-account">MAKE ACCOUNT ↗</button>
+    </section>
+
+    <section id="creator-panel" class="section creator-panel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">AUTHORIZED ACCESS</p><h2>CREATOR PANEL</h2></div><span class="admin-tag">CREATOR ONLY</span></div>
+      <div class="admin-grid">
+        <form id="update-form" class="panel-card">
+          <h3>POST AN UPDATE</h3>
+          <label for="update-title">TITLE</label>
+          <input id="update-title" maxlength="90" required placeholder="What's new?">
+          <label for="update-body">UPDATE DETAILS</label>
+          <textarea id="update-body" maxlength="4000" required rows="5" placeholder="Write your update..."></textarea>
+          <button class="button button-primary" type="submit">PUBLISH UPDATE</button>
+        </form>
+        <form id="photo-form" class="panel-card">
+          <h3>ADD A PHOTO</h3>
+          <label for="photo-file">IMAGE FILE (MAX 5 MB)</label>
+          <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+          <label for="photo-caption">CAPTION</label>
+          <input id="photo-caption" maxlength="120" placeholder="Optional caption">
+          <button class="button button-primary" type="submit">UPLOAD PHOTO</button>
+        </form>
+      </div>
+      <p class="admin-note">Only the account configured as the creator can publish or delete gallery photos and update logs.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="/"><span class="brand-mark">G</span> GORLA<span class="brand-dot">.</span></a><span>COMMUNITY HUB // EST. FOR THE PLAYERS</span><span id="footer-status">SYSTEM ONLINE</span></footer>
+
+  <dialog id="account-dialog" class="dialog">
+    <div class="dialog-top"><span class="eyebrow">ACCOUNT ACCESS</span><button class="icon-button" id="dialog-close" aria-label="Close">✕</button></div>
+    <div id="account-forms">
+      <div class="tab-row"><button class="tab active" data-tab="register">MAKE ACCOUNT</button><button class="tab" data-tab="login">LOG IN</button></div>
+      <form id="register-form" class="account-form">
+        <h2>CREATE YOUR ACCOUNT.</h2>
+        <p class="muted">Pick a username to join the Gorla community.</p>
+        <label for="register-username">USERNAME</label><input id="register-username" name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
+        <label for="register-password">PASSWORD</label><input id="register-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+        <button class="button button-primary" type="submit">MAKE ACCOUNT</button>
+      </form>
+      <form id="login-form" class="account-form" hidden>
+        <h2>WELCOME BACK.</h2>
+        <p class="muted">Log in to your Gorla account.</p>
+        <label for="login-username">USERNAME</label><input id="login-username" name="username" autocomplete="username" required>
+        <label for="login-password">PASSWORD</label><input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">LOG IN</button>
+      </form>
+    </div>
+    <div id="signed-in" hidden>
+      <h2>YOU'RE CONNECTED.</h2><p id="account-name" class="muted"></p>
+      <button class="button button-outline" id="logout-button">LOG OUT</button>
+    </div>
+    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
